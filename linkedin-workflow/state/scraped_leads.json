@@ -1,0 +1,26 @@
+[
+  {
+    "first_name": "Brendin",
+    "last_name": "McDermott",
+    "title": "Employee",
+    "profile_url": "https://www.linkedin.com/sales/company/1828391?_ntb=9%2FH5NGsRS0%2Bsk9de6dRa1Q%3D%3D",
+    "company_name": "The Fine Art Group",
+    "source": "LinkedIn Scraper"
+  },
+  {
+    "first_name": "Kurt",
+    "last_name": "Snyder",
+    "title": "Employee",
+    "profile_url": "https://www.linkedin.com/sales/company/35682062?_ntb=9%2FH5NGsRS0%2Bsk9de6dRa1Q%3D%3D",
+    "company_name": "Jewelry Designs",
+    "source": "LinkedIn Scraper"
+  },
+  {
+    "first_name": "Lionel",
+    "last_name": "Xu",
+    "title": "Employee",
+    "profile_url": "https://www.linkedin.com/sales/company/3161057?_ntb=9%2FH5NGsRS0%2Bsk9de6dRa1Q%3D%3D",
+    "company_name": "Jewelry Mart",
+    "source": "LinkedIn Scraper"
+  }
+]

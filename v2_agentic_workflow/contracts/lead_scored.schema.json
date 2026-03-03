@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LeadScored",
+  "type": "object",
+  "required": ["city", "website", "score"],
+  "properties": {
+    "city": {"type": "string"},
+    "business_name": {"type": "string"},
+    "website": {"type": "string"},
+    "domain": {"type": "string"},
+    "score": {"type": "integer"},
+    "score_breakdown": {"type": "object"},
+    "score_reasons": {"type": "array", "items": {"type": "string"}}
+  }
+}

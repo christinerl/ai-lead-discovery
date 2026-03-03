@@ -1,0 +1,33 @@
+# AdBlume Lead Discovery - URLs by City
+# Format: Add URLs under city headers (# City, State)
+# Run: python scraper/enrich_by_city.py --file urls_by_city.txt
+
+# Los Angeles, CA
+https://www.jewelrycouture.net
+https://www.jewelerswarehouse.com
+
+# Miami, FL
+https://www.morgansmiami.com
+https://www.keyrinjewelers.com
+
+# Scottsdale, AZ
+https://www.mollymasondesigns.com
+https://www.cornelisjewelers.com
+
+# Chicago, IL
+https://www.razny.com
+https://www.lesterlampert.com
+
+# Dallas, TX
+https://www.deboerjewelers.com
+https://www.diamonds-quartz.com
+
+# Boston, MA
+
+# Atlanta, GA
+
+# San Francisco, CA
+
+# Denver, CO
+
+# Seattle, WA

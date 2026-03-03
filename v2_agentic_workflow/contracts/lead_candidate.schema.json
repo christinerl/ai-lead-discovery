@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LeadCandidate",
+  "type": "object",
+  "required": ["city", "url", "domain"],
+  "properties": {
+    "city": {"type": "string"},
+    "url": {"type": "string"},
+    "domain": {"type": "string"},
+    "title": {"type": "string"},
+    "description": {"type": "string"}
+  }
+}

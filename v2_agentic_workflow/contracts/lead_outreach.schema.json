@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LeadOutreach",
+  "description": "Output of MessageAgent - leads with personalized outreach message ready for sending",
+  "type": "object",
+  "required": [
+    "domain",
+    "contact_method",
+    "message"
+  ],
+  "properties": {
+    "domain": {
+      "type": "string"
+    },
+    "business_name": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "contact_page_url": {
+      "type": "string"
+    },
+    "contact_method": {
+      "type": "string",
+      "enum": [
+        "email",
+        "form",
+        "social",
+        "none"
+      ]
+    },
+    "social_instagram": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Email subject line"
+    },
+    "message": {
+      "type": "string",
+      "description": "Full personalized outreach message"
+    },
+    "personalization_notes": {
+      "type": "string",
+      "description": "Internal notes on what was personalized"
+    },
+    "research_context": {
+      "type": "object",
+      "description": "Preserved from WebsiteResearchAgent for audit"
+    }
+  }
+}

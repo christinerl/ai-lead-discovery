@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LeadEnriched",
+  "type": "object",
+  "required": ["city", "website", "domain", "has_ecommerce"],
+  "properties": {
+    "city": {"type": "string"},
+    "business_name": {"type": "string"},
+    "website": {"type": "string"},
+    "domain": {"type": "string"},
+    "platform": {"type": "string"},
+    "estimated_sku_count": {"type": "integer"},
+    "contact_email": {"type": "string"},
+    "has_contact_form": {"type": "boolean"},
+    "contact_page_url": {"type": "string"},
+    "phone": {"type": "string"},
+    "social_instagram": {"type": "string"},
+    "social_facebook": {"type": "string"},
+    "has_ecommerce": {"type": "boolean"},
+    "luxury_brand_mention_count": {"type": "integer"},
+    "is_luxury_reseller": {"type": "boolean"}
+  }
+}

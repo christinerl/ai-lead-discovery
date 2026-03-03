@@ -1,0 +1,49 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "LeadFiltered",
+    "description": "Output of ICPFilterAgent - qualified leads ready for enrichment",
+    "type": "object",
+    "required": [
+        "url",
+        "title",
+        "status"
+    ],
+    "properties": {
+        "url": {
+            "type": "string",
+            "description": "Original URL from CSV"
+        },
+        "final_url": {
+            "type": "string",
+            "description": "Resolved/final URL if different"
+        },
+        "title": {
+            "type": "string",
+            "description": "Page title"
+        },
+        "source": {
+            "type": "string",
+            "description": "Source name (brand name)"
+        },
+        "snippet": {
+            "type": "string",
+            "description": "Search snippet text"
+        },
+        "domain": {
+            "type": "string",
+            "description": "Extracted domain"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "ICP Match",
+                "Potential Fit"
+            ],
+            "description": "ICP qualification status"
+        },
+        "city": {
+            "type": "string",
+            "description": "City from input CSV"
+        }
+    }
+}

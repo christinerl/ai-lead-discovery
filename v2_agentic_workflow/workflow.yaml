@@ -1,0 +1,74 @@
+name: adblume_lead_factory_v2
+pattern: SequentialWorkflow
+version: 0.2.0
+
+description: |
+  Daily CSV-based lead processing workflow for AdBlume.
+  Flow: CSV Input → ICP Filter → Enrichment → Research → Message → Export → QC
+
+inputs:
+  city_csv: "input.csv"  # User-provided CSV from Google scraper
+  seen_domains: "state/seen_domains.csv"
+  adblume_proposal: "contracts/adblume_proposal.md"
+  daily_target: 20
+  per_city_limit: 15
+
+agents:
+  - id: input_loader_agent
+    role: InputLoaderAgent
+    desc: Parse city CSV, normalize columns, dedupe against seen_domains.
+    inputs: [city_csv, seen_domains]
+    outputs: [raw_leads]
+
+  - id: icp_filter_agent
+    role: ICPFilterAgent
+    desc: Apply ICP exclusion rules (aggregators, top-tier luxury, mass-market) and matching signals.
+    inputs: [raw_leads]
+    outputs: [qualified_leads, disqualified_leads]
+
+  - id: enrichment_agent
+    role: EnrichmentAgent
+    desc: Find contact email OR contact form URL, social handles for each qualified lead.
+    tools: [http_fetch, browser_automation, html_parse]
+    inputs: [qualified_leads]
+    outputs: [enriched_leads]
+
+  - id: website_research_agent
+    role: WebsiteResearchAgent
+    desc: Deep-dive into brand website to extract personalization data (materials, style, collections, positioning).
+    tools: [browser_automation, llm_extract]
+    inputs: [enriched_leads]
+    outputs: [researched_leads]
+
+  - id: message_agent
+    role: MessageAgent
+    desc: Generate personalized outreach drafts using research context + AdBlume proposal.
+    tools: [llm_generate]
+    inputs: [researched_leads, adblume_proposal]
+    outputs: [outreach_ready]
+
+  - id: export_agent
+    role: ExportAgent
+    desc: Write daily outreach CSV with message + contact info.
+    inputs: [outreach_ready]
+    outputs: [daily_csv]
+
+  - id: qc_guard_agent
+    role: QCGuardAgent
+    desc: Validate output (no missing contacts, deduplication, format, min counts).
+    inputs: [daily_csv]
+    outputs: [qc_report]
+
+handoffs:
+  - from: input_loader_agent
+    to: icp_filter_agent
+  - from: icp_filter_agent
+    to: enrichment_agent
+  - from: enrichment_agent
+    to: website_research_agent
+  - from: website_research_agent
+    to: message_agent
+  - from: message_agent
+    to: export_agent
+  - from: export_agent
+    to: qc_guard_agent

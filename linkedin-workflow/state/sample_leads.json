@@ -1,0 +1,51 @@
+[
+    {
+        "first_name": "Sarah",
+        "last_name": "Johnson",
+        "title": "CEO & Founder",
+        "company_name": "Brilliant Gems",
+        "profile_url": "https://www.linkedin.com/in/example-profile-1/",
+        "company_website": "https://brilliantgems.com",
+        "research_context": {
+            "materials": [
+                "diamond",
+                "gold"
+            ],
+            "founding_year": "2015",
+            "specialty": "engagement rings",
+            "hook": "stunning diamond engagement rings"
+        }
+    },
+    {
+        "first_name": "Michael",
+        "last_name": "Chen",
+        "title": "Creative Director",
+        "company_name": "Artisan Jewelers NYC",
+        "profile_url": "https://www.linkedin.com/in/example-profile-2/",
+        "company_website": "https://artisanjewelersnyc.com",
+        "research_context": {
+            "materials": [
+                "platinum",
+                "sapphire"
+            ],
+            "style": "luxury",
+            "hook": "beautiful platinum pieces"
+        }
+    },
+    {
+        "first_name": "Emily",
+        "last_name": "Williams",
+        "title": "Marketing Director",
+        "company_name": "Heritage Fine Jewelry",
+        "profile_url": "https://www.linkedin.com/in/example-profile-3/",
+        "company_website": "https://heritagefinejewelry.com",
+        "research_context": {
+            "founding_year": "1985",
+            "materials": [
+                "gold",
+                "gemstones"
+            ],
+            "hook": "heritage dating back to 1985"
+        }
+    }
+]

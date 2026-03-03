@@ -1,0 +1,81 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "LeadResearched",
+    "description": "Output of WebsiteResearchAgent - leads with brand research context",
+    "type": "object",
+    "required": [
+        "domain",
+        "research_context"
+    ],
+    "properties": {
+        "domain": {
+            "type": "string"
+        },
+        "business_name": {
+            "type": "string"
+        },
+        "website": {
+            "type": "string"
+        },
+        "contact_email": {
+            "type": "string"
+        },
+        "has_contact_form": {
+            "type": "boolean"
+        },
+        "contact_page_url": {
+            "type": "string"
+        },
+        "contact_method": {
+            "type": "string",
+            "enum": [
+                "email",
+                "form",
+                "social",
+                "none"
+            ]
+        },
+        "social_instagram": {
+            "type": "string"
+        },
+        "social_facebook": {
+            "type": "string"
+        },
+        "research_context": {
+            "type": "object",
+            "properties": {
+                "brand_name": {
+                    "type": "string"
+                },
+                "positioning": {
+                    "type": "string",
+                    "description": "e.g., artisan luxury, contemporary, classic"
+                },
+                "materials": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "style": {
+                    "type": "string"
+                },
+                "heritage": {
+                    "type": "string"
+                },
+                "image_quality": {
+                    "type": "string",
+                    "description": "Assessment of current visual quality"
+                },
+                "opportunity": {
+                    "type": "string",
+                    "description": "Identified AdBlume opportunity"
+                },
+                "personalization_hook": {
+                    "type": "string",
+                    "description": "Opening line for outreach"
+                }
+            }
+        }
+    }
+}
